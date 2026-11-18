@@ -7,7 +7,7 @@
     align-items: center;
     justify-content: center;
     text-align: left;
-    word-break: break-word;
+    overflow-wrap: anywhere;
     width: 100%;
     height: auto;
     flex: 1;

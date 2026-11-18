@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/icon?family=Material+Icons");
+@import "https://fonts.googleapis.com/icon?family=Material+Icons";
+
 .bulletpoint::before{
     content: "\ea99";
     color: var(--mantine-color-text);
@@ -13,6 +14,6 @@ li {
 ul li::before {
     margin-right: 0.75em;
     position: relative;
-    font-family: "Material Icons";
+    font-family: "Material Icons", sans-serif;
     top: 0.2em;
 }

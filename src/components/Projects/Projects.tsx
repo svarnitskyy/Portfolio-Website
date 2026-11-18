@@ -1,5 +1,1 @@
-
-
-export function Projects() {
-
-}
+export function Projects() {}

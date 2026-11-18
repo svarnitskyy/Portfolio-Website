@@ -1,8 +1,3 @@
-
 export function ErrorPage() {
-    return (
-        <>
-        Error
-        </>
-    )
+  return <>Error</>;
 }

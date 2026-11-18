@@ -1,5 +1,6 @@
 import '@mantine/core/styles.css';
-import './components/Bulletpoint/bulletpoint.css'
+import './components/Bulletpoint/bulletpoint.css';
+
 import { Container, MantineProvider } from '@mantine/core';
 import { shadcnCssVariableResolver } from '@/cssVariableResolver';
 import { Router } from './Router';
@@ -14,12 +15,13 @@ export default function App() {
       forceColorScheme="dark"
       theme={shadcnTheme}
       cssVariablesResolver={shadcnCssVariableResolver}
-
     >
-      <Container style={{
-        minHeight: '100vh',
-        minWidth: '100vw',
-      }}>
+      <Container
+        style={{
+          minHeight: '100vh',
+          minWidth: '100vw',
+        }}
+      >
         <Router />
       </Container>
     </MantineProvider>

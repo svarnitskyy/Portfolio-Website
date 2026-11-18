@@ -7,7 +7,7 @@
     align-items: center;
     justify-content: flex-start;
     text-align: left;
-    word-break: break-word;
+    overflow-wrap: anywhere;
     width: 100%;
     height: auto;
     flex: 1;
@@ -29,7 +29,7 @@
     z-index: -1;
     border-radius: inherit;
     padding: 2px;
-    background: linear-gradient(135deg, #66ffe0, #3366ff, #cc33ff);
+    background: linear-gradient(135deg, #66ffe0, #36f, #c3f);
     -webkit-mask:
             linear-gradient(#fff 0 0) content-box,
             linear-gradient(#fff 0 0);
@@ -38,16 +38,17 @@
     content: '';
     filter: blur(6px);
     pointer-events: none;
-    animation: pulseBorder 2s infinite ease-in-out;
+    animation: pulse-border 2s infinite ease-in-out;
 }
 
 
 
-@keyframes pulseBorder {
+@keyframes pulse-border {
     0%, 100% {
         filter: blur(4px);
         opacity: 0.6;
     }
+
     50% {
         filter: blur(6px);
         opacity: 1;
@@ -109,6 +110,7 @@
     .responsive-text {
         font-size: 0.875rem;
     }
+
     .experiencegrid {
         flex-direction: column;
         align-items: center;
