@@ -63,7 +63,9 @@ export function Skills() {
           <Text>
             <ul className={isOneColumn ? styles.onecolumn : styles.twocolumn}>
               {items.map((item, index) => (
-                <li key={index} className="bulletpoint">{item}</li>
+                <li key={index} className="bulletpoint">
+                  {item}
+                </li>
               ))}
             </ul>
           </Text>
@@ -73,7 +75,7 @@ export function Skills() {
   });
 
   return (
-    <div style={{ width: '100%' }} id='skills'>
+    <div style={{ width: '100%' }} id="skills">
       <Title style={{ textAlign: 'center', margin: '20px 20px' }}>Skills</Title>
       <div className={styles.experienceGrid}>{skillCategories}</div>
     </div>

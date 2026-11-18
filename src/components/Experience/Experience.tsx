@@ -13,7 +13,7 @@ export function Experience() {
         'Improved UX and code quality by collaborating on system design and iterating on\n' +
           '                  cross-team feedback.',
       ],
-      image: "/Portfolio-Website/Images/John_Deere_logo.png",
+      image: '/Portfolio-Website/Images/John_Deere_logo.png',
     },
     {
       employer: 'John Deere',
@@ -23,9 +23,9 @@ export function Experience() {
         'Improved AI-powered ticket router, automating ServiceNow assignments for faster\n' +
           '                    resolution.',
         'Developed SAP BTP tool with team members to enforce security settings and ensure\n' +
-          '                    policy compliance.'
+          '                    policy compliance.',
       ],
-      image: "/Portfolio-Website/Images/John_Deere_logo.png",
+      image: '/Portfolio-Website/Images/John_Deere_logo.png',
     },
   ];
 
@@ -47,7 +47,7 @@ export function Experience() {
   });
 
   return (
-    <div style={{ width: '100%' }} id='experience'>
+    <div style={{ width: '100%' }} id="experience">
       <Title style={{ textAlign: 'center', margin: '20px 20px' }}>Experience</Title>
       <div className={styles.experiencegrid}>{employers}</div>
     </div>

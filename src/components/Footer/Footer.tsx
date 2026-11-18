@@ -39,24 +39,24 @@ export function Footer() {
             <IconBrandGithub size={18} stroke={1.5} />
           </ActionIcon>
           <ActionIcon
-              size="lg"
-              variant="default"
-              radius="xl"
-              component="a"
-              href="https://www.linkedin.com/in/svyatoslav-varnitskyy/"
-              rel="noopener noreferrer"
-              target="_blank"
+            size="lg"
+            variant="default"
+            radius="xl"
+            component="a"
+            href="https://www.linkedin.com/in/svyatoslav-varnitskyy/"
+            rel="noopener noreferrer"
+            target="_blank"
           >
             <IconBrandLinkedin size={18} stroke={1.5} />
           </ActionIcon>
           <ActionIcon
-              size="lg"
-              variant="default"
-              radius="xl"
-              component="a"
-              href="mailto:varnitskyysvyatoslav@gmail.com"
-              rel="noopener noreferrer"
-              target="_blank"
+            size="lg"
+            variant="default"
+            radius="xl"
+            component="a"
+            href="mailto:varnitskyysvyatoslav@gmail.com"
+            rel="noopener noreferrer"
+            target="_blank"
           >
             <IconBrandGmail size={18} stroke={1.5} />
           </ActionIcon>

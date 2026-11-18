@@ -25,5 +25,5 @@
   border-radius: var(--mantine-radius-md);
   overflow: hidden;
   z-index: 1;
-  padding: 2rm;
+  padding: 2rem;
 }
