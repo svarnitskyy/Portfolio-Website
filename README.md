@@ -12,11 +12,11 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The app uses `/Projects/` as its base path for GitHub Pages.
+Open the local URL printed by Vite.
 
 ## GitHub Pages
 
-In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The deploy workflow publishes to GitHub Pages when changes reach `master`.
+In the repository's **Settings → Pages**, set **Source** to **GitHub Actions**. The deploy workflow builds with the base path reported by GitHub Pages and publishes when changes reach `master`.
 
 ## Checks
 
