@@ -1,29 +1,15 @@
 import '@mantine/core/styles.css';
-import './components/Bulletpoint/bulletpoint.css';
+import '@fontsource/geist-sans';
 
-import { Container, MantineProvider } from '@mantine/core';
-import { shadcnCssVariableResolver } from '@/cssVariableResolver';
+import { MantineProvider } from '@mantine/core';
 import { Router } from './Router';
-import { shadcnTheme } from './theme';
 
 import './styles.css';
-import '@fontsource/geist-sans';
 
 export default function App() {
   return (
-    <MantineProvider
-      forceColorScheme="dark"
-      theme={shadcnTheme}
-      cssVariablesResolver={shadcnCssVariableResolver}
-    >
-      <Container
-        style={{
-          minHeight: '100vh',
-          minWidth: '100vw',
-        }}
-      >
-        <Router />
-      </Container>
+    <MantineProvider forceColorScheme="dark">
+      <Router />
     </MantineProvider>
   );
 }

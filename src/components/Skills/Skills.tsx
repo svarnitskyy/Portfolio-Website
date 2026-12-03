@@ -1,83 +1,51 @@
-import { Text, Title } from '@mantine/core';
-import styles from './Skills.module.css';
+const skillGroups = [
+  {
+    title: 'Languages',
+    items: ['C++', 'Python', 'TypeScript', 'JavaScript', 'Java', 'SQL', 'C', 'Dart'],
+  },
+  { title: 'Frameworks', items: ['React', 'Node.js', 'FastAPI', 'Flutter', 'Redux'] },
+  { title: 'APIs & protocols', items: ['gRPC', 'REST', 'WebSockets', 'HTTP/2'] },
+  {
+    title: 'Testing & DevOps',
+    items: [
+      'Cypress',
+      'Mocha',
+      'Robot Framework',
+      'Selenium',
+      'Vitest',
+      'Docker',
+      'GitHub Actions',
+      'Git',
+    ],
+  },
+];
 
 export function Skills() {
-  const skillsInfo = {
-    Languages: [
-      'Java',
-      'Python',
-      'C',
-      'C++',
-      'SQL',
-      'JavaScript',
-      'TypeScript',
-      'HTML',
-      'CSS',
-      'Assembly',
-      'Verilog',
-    ],
-    Frameworks: [
-      'React',
-      'Node.js',
-      'JUnit',
-      'Mocha',
-      'Cypress',
-      'FastAPI',
-      'Express',
-      'Bootstrap',
-      'Material-UI',
-      'REST API',
-    ],
-    Tools: [
-      'Redux',
-      'NumPy',
-      'Matplotlib',
-      'scikit-learn',
-      'Git',
-      'PostgreSQL',
-      'MySQL',
-      'MongoDB',
-      'Neo4j',
-      'Jira',
-    ],
-    Skills: [
-      'Full Stack Development',
-      'Object-Oriented Programming OOP',
-      'DevOps',
-      'Data Structures and Algorithms',
-      'Software Engineering',
-      'Frontend Development',
-      'Embedded Systems',
-    ],
-  };
-
-  const skillCategories = Object.entries(skillsInfo).map(([category, items]) => {
-    const isOneColumn = category.toLowerCase() === 'skills';
-
-    return (
-      <div className={styles.textbox} key={category}>
-        <div>
-          <div className={styles.categoryTitle}>{category}</div>
-        </div>
-        <div className={styles.textwrapper}>
-          <Text>
-            <ul className={isOneColumn ? styles.onecolumn : styles.twocolumn}>
-              {items.map((item, index) => (
-                <li key={index} className="bulletpoint">
-                  {item}
-                </li>
+  return (
+    <section
+      className="section section-bordered container"
+      id="skills"
+      aria-labelledby="skills-title"
+    >
+      <div className="section-heading">
+        <p className="section-index">WHAT I WORK WITH</p>
+        <h2 id="skills-title">
+          Technical skills<span className="accent">.</span>
+        </h2>
+        <p className="section-intro">Languages, frameworks, and tools I’ve worked with.</p>
+      </div>
+      <div className="skills-grid">
+        {skillGroups.map((group) => (
+          <article className="skill-card" key={group.title}>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
-          </Text>
-        </div>
+          </article>
+        ))}
       </div>
-    );
-  });
-
-  return (
-    <div style={{ width: '100%' }} id="skills">
-      <Title style={{ textAlign: 'center', margin: '20px 20px' }}>Skills</Title>
-      <div className={styles.experienceGrid}>{skillCategories}</div>
-    </div>
+    </section>
   );
 }

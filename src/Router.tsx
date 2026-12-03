@@ -14,7 +14,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: '/Portfolio-Website',
+    basename: import.meta.env.BASE_URL,
   }
 );
 
