@@ -1,29 +1,24 @@
-# Porfolio
-Template from: https://github.com/mantinedev/vite-template
+# Svyatoslav Varnitskyy's portfolio
 
-## Setup
+A responsive portfolio built with React, TypeScript, Vite, and Mantine.
 
-First, clone the repo using git:
-```
-git clone https://github.com/svarnitskyy/Portfolio-Website.git
-```
-Second, install the required dependencies.
-```
+## Getting started
+
+Use the Node version in `.nvmrc`, then install dependencies and start the development server:
+
+```sh
+nvm use
 npm install
+npm run dev
 ```
 
-## Available Scripts
+Open the local URL printed by Vite. The app uses `/Portfolio-Website/` as its base path for GitHub Pages.
 
-In the project directory, you can run:
+## Checks
 
-### `npm run dev`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm run lint`
-
-Lints the code.
+```sh
+npm test          # Type checking, formatting, linting, unit tests, and production build
+npm run vitest    # Unit tests only
+npm run build     # Production build in dist/
+npm run preview   # Preview the production build locally
+```

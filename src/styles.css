@@ -1,800 +1,116 @@
-html {
-    scroll-behavior: smooth;
-}
-/* Checkbox */
-.mantine-Checkbox-root {
-    --checkbox-color: var(--mantine-primary-color-filled);
-    --checkbox-icon-color: var(--mantine-primary-color-contrast);
+:root { font-family: "Geist Sans", sans-serif; color: #1d2927; background: #f8f7f3; font-synthesis: none; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; color: #1d2927; background: #f8f7f3; font-family: "Geist Sans", sans-serif; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid #4c7867; outline-offset: 5px; }
+.container { width: min(1160px, calc(100% - 80px)); margin-inline: auto; }
+.skip-link { position: fixed; z-index: 20; top: 10px; left: 10px; padding: 12px; color: #172b24; background: #fff; transform: translateY(-150%); }
+.skip-link:focus { transform: translateY(0); }
+.site-header { position: sticky; top: 0; z-index: 10; background: #f8f7f3; border-bottom: 1px solid #dce6df; box-shadow: 0 3px 20px rgb(31 59 47 / 5%); }
+.nav { height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-size: 15px; font-weight: 650; letter-spacing: -0.025em; white-space: nowrap; }
+.brand-monogram { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 14px; background: #286e60; color: #fff; font-size: 12px; letter-spacing: 0.06em; box-shadow: 0 4px 10px rgb(40 110 96 / 18%); }
+.brand-text { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+.brand-role { color: #73867b; font-size: 10px; font-weight: 500; letter-spacing: 0.04em; }
+.nav-links { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid #e2eae4; border-radius: 30px; background: #eef4ef; color: #53695e; font-size: 13px; }
+.nav-links a { padding: 9px 15px; border-radius: 20px; transition: background-color 160ms, color 160ms; }
+.nav-links a:hover { background: #fff; }
+.nav-links a:hover, .footer-bottom a:hover { color: #386654; }
+.nav-contact { display: inline-flex; align-items: center; padding: 11px 17px; border-radius: 24px; background: #286e60; color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background-color 160ms; }
+.nav-contact:hover { background: #1e554b; }
+.nav-contact span, .text-link span { margin-left: 6px; }
+.hero { position: relative; min-height: min(770px, calc(100svh - 76px)); display: flex; align-items: center; overflow: hidden; color: #fff; background: #445b5a; }
+.hero-image { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgb(14 28 28 / 74%) 0%, rgb(19 36 36 / 43%) 50%, rgb(20 36 37 / 8%) 100%), url('/Images/travel/glacier.jpg'); background-size: cover; background-position: center; }
+.hero-content { position: relative; z-index: 1; padding-block: 100px; }
+.eyebrow, .section-index, .card-label, .hero-caption { font-size: 10px; font-weight: 650; letter-spacing: 0.15em; }
+.eyebrow { color: #bfe2da; margin-bottom: 27px; }
+h1, h2, h3, p, figure { margin-top: 0; }
+h1 { margin-bottom: 24px; font-size: clamp(48px, 6.6vw, 88px); line-height: 1.04; letter-spacing: -0.06em; font-weight: 600; }
+h1 span { color: #e3eeea; }
+.hero-description { max-width: 470px; color: #e0e9e6; font-size: 17px; line-height: 1.7; }
+.hero-link { display: inline-flex; align-items: center; gap: 22px; margin-top: 18px; padding-bottom: 9px; border-bottom: 1px solid rgb(255 255 255 / 65%); font-size: 14px; font-weight: 600; }
+.hero-caption { position: absolute; bottom: 24px; right: max(40px, calc((100vw - 1160px) / 2)); margin: 0; padding: 9px 13px; border-radius: 6px; background: rgb(15 31 30 / 65%); color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.02em; }
+.section { padding-block: 130px; scroll-margin-top: 90px; }
+.section-bordered { border-top: 1px solid #dce2dc; }
+.section-heading { max-width: 610px; margin-bottom: 58px; }
+.section-index { color: #337f72; margin-bottom: 22px; }
+h2 { margin-bottom: 20px; font-size: clamp(39px, 5vw, 64px); line-height: 1.08; letter-spacing: -0.055em; font-weight: 600; }
+h2 span { color: #82958a; }
+.accent { color: #d18464; }
+.section-intro, .about-copy > p:not(.section-index, .lead) { color: #68766f; font-size: 16px; line-height: 1.85; }
+.about-grid { display: grid; grid-template-columns: 1fr 0.78fr; align-items: center; gap: clamp(50px, 10vw, 150px); }
+.about-copy { max-width: 570px; }
+.lead { margin: 30px 0 16px; font-size: 20px; font-weight: 550; letter-spacing: -0.02em; }
+.text-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 650; color: #247467; }
+.portrait-wrap { margin: 0; }
+.portrait-wrap img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; }
+.portrait-wrap figcaption { margin-top: 14px; font-size: 12px; color: #89958e; }
+.experience-list { border-top: 1px solid #d5ded6; }
+.experience-card { display: grid; grid-template-columns: 1fr 1.4fr; align-items: center; gap: 40px; padding: 32px 0; border-bottom: 1px solid #d5ded6; }
+.card-label { margin-bottom: 10px; color: #397e71; }
+.experience-card h3 { margin: 0; font-size: 22px; letter-spacing: -0.03em; }
+.experience-card > div > p:not(.card-label) { max-width: 580px; color: #68766f; font-size: 15px; line-height: 1.7; margin-bottom: 0; }
+.experience-card > div > .role-title { color: #25352e !important; font-weight: 600; margin-bottom: 5px !important; }
+.skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.skill-card { padding: 27px; min-height: 230px; border-radius: 12px; background: #e3efea; }
+.skill-card:nth-child(2) { background: #e5eef1; }
+.skill-card:nth-child(3) { background: #f3ebe0; }
+.skill-card:nth-child(4) { background: #eae9f1; }
+.skill-card h3 { margin-bottom: 24px; font-size: 16px; letter-spacing: -0.02em; }
+.skill-card ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.skill-card li { padding: 6px 10px; border-radius: 20px; background: rgb(255 255 255 / 70%); color: #50675b; font-size: 12px; }
+.footer { background: #dcebe4; }
+.footer-top { display: flex; justify-content: space-between; align-items: end; gap: 30px; padding-block: 95px; }
+.footer-top h2 { margin-bottom: 16px; }
+.footer-top p:not(.section-index) { color: #697b70; margin-bottom: 0; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 30px; padding: 15px 22px; border-radius: 30px; font-size: 13px; font-weight: 650; }
+.button-primary { background: #286e60; color: #fff; }
+.button-primary:hover { background: #1e554b; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-block: 25px; border-top: 1px solid #c2d3c4; color: #657a6b; font-size: 12px; }
+.footer-bottom div { display: flex; flex-wrap: wrap; gap: 25px; }
+.error-page { min-height: 100vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: 80px; }
+.error-page h1 span { color: #84988c; }
+.error-page .hero-description { color: #68766f; }
 
-    .mantine-Checkbox-input {
-        background-color: transparent;
-        border-color: var(--checkbox-color);
-
-        &[data-indeterminate],
-        &:checked {
-            background-color: var(--checkbox-color);
-        }
-
-        &:disabled {
-            opacity: 0.5;
-
-            & + .mantine-Checkbox-icon {
-                opacity: 0.5;
-                color: var(--checkbox-icon-color);
-            }
-        }
-    }
-
-    .mantine-Checkbox-label {
-        &[data-disabled] {
-            color: inherit;
-            opacity: 0.7;
-        }
-    }
-
-    &[data-variant="outline"] {
-        .mantine-Checkbox-input {
-            background-color: transparent;
-
-            & + .mantine-Checkbox-icon {
-                color: var(--checkbox-color);
-            }
-        }
-    }
-}
-
-/* Checkbox Group */
-.mantine-CheckboxGroup-root {
-    .mantine-CheckboxGroup-error {
-        margin-top: 8px;
-    }
-}
-
-/* Chip */
-.mantine-Chip-root {
-    --chip-color: var(--mantine-primary-color-contrast);
-
-    &[data-variant="outline"]:not([data-disabled]) {
-        .mantine-Chip-label {
-            background-color: transparent;
-            --chip-bd: 1px solid var(--mantine-color-default-border);
-
-            &:hover {
-                background-color: var(--mantine-color-default-hover);
-            }
-
-            &:where([data-disabled]) {
-                --chip-icon-color: var(--mantine-color-text);
-                border-color: var(--mantine-color-default-border);
-                color: var(--mantine-color-text);
-                opacity: 0.5;
-
-                &:hover {
-                    background-color: transparent;
-                    color: var(--mantine-color-text);
-                    --chip-bd: 1px solid var(--mantine-color-default-border);
-                    --chip-icon-color: var(--mantine-color-text);
-                }
-            }
-        }
-    }
-}
-
-/* Input */
-[data-mantine-color-scheme="light"],
-[data-mantine-color-scheme="dark"] {
-    .mantine-Input-wrapper {
-        --input-disabled-bg: alpha(var(--mantine-color-default-hover), 0.5);
-        --input-disabled-color: alpha(var(--mantine-color-text), 0.5);
-
-        &[data-variant="default"] {
-            --input-bd: var(--mantine-color-default-border);
-            --input-bg: transparent;
-            --input-bd-focus: var(--mantine-primary-color-filled);
-        }
-
-        &[data-variant="filled"] {
-            --input-bd: transparent;
-            --input-bg: var(--mantine-color-default-hover);
-            --input-bd-focus: var(--mantine-primary-color-filled);
-        }
-
-        &[data-variant="unstyled"] {
-            --input-bd: transparent;
-            --input-bg: transparent;
-            --input-bd-focus: transparent;
-        }
-    }
+@media (width <= 768px) {
+  .container { width: min(100% - 40px, 600px); }
+  .nav { height: 70px; gap: 15px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 12px; }
+  .nav-contact { display: none; }
+  .hero { min-height: 650px; }
+  .hero-image { background-position: 58% center; background-image: linear-gradient(90deg, rgb(14 28 28 / 75%), rgb(14 28 28 / 30%)), url('/Images/travel/glacier.jpg'); }
+  .hero-caption { right: 20px; }
+  .section { padding-block: 85px; scroll-margin-top: 85px; }
+  .about-grid { grid-template-columns: 1fr; gap: 45px; }
+  .portrait-wrap { max-width: 460px; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Color Input */
-.mantine-ColorInput-dropdown {
-    background-color: var(--mantine-color-default);
-    border-color: var(--mantine-color-default-border);
+@media (width <= 430px) {
+  .nav { height: auto; min-height: 70px; flex-wrap: wrap; padding-block: 12px; }
+  .section { scroll-margin-top: 140px; }
+  .brand { font-size: 13px; gap: 8px; }
+  .brand-monogram { width: 34px; height: 34px; border-radius: 10px; }
+  .brand-role { font-size: 9px; }
+  .nav-links { font-size: 12px; }
+  .nav-links a { padding: 7px 9px; }
+  .hero { min-height: 600px; }
+  .experience-card { grid-template-columns: 1fr; gap: 12px; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .skill-card { min-height: 0; }
+  .footer-top { align-items: start; flex-direction: column; }
 }
 
-/* Fieldset */
-.mantine-Fieldset-root {
-    border-color: var(--mantine-color-default-border);
-    background-color: transparent;
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
 
-    &[data-variant="filled"] {
-        border-color: var(--mantine-color-default-border);
-        background-color: alpha(var(--mantine-color-default-hover), 0.4);
-    }
+.travel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.travel-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; display: block; }
 
-    &[data-variant="unstyled"] {
-        border-color: transparent;
-        background-color: transparent;
-    }
-}
+@media (width <= 768px) { .travel-grid { grid-template-columns: 1fr; } .travel-grid img { aspect-ratio: 16 / 10; } .travel-grid .travel-photo-portrait img { aspect-ratio: 3 / 4; } }
 
-/* Radio */
-.mantine-Radio-root {
-    .mantine-Radio-radio {
-        background-color: transparent;
-        border-color: var(--radio-color);
+.travel-photo { margin: 0; min-width: 0; }
+.travel-photo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; padding: 13px 2px 0; font-size: 12px; color: #62756a; }
+.travel-photo figcaption span:first-child { font-weight: 600; color: #263c32; }
 
-        &:checked {
-            background-color: var(--radio-color);
-            border-color: var(--radio-color);
-        }
-
-        & + .mantine-Radio-icon {
-            color: var(--radio-icon-color);
-        }
-
-        &:disabled {
-            opacity: 0.5;
-        }
-    }
-
-    &[data-variant="outline"] {
-        .mantine-Radio-radio {
-            background-color: transparent;
-            border-color: var(--radio-color);
-
-            &:checked:not(:disabled) {
-                background-color: transparent;
-                border-color: var(--radio-color);
-            }
-
-            &:disabled {
-                opacity: 0.5;
-
-                & + .mantine-Radio-icon {
-                    color: var(--radio-color);
-                    --radio-icon-opacity: 0.5;
-                }
-            }
-        }
-    }
-}
-
-/* Segmented Control */
-.mantine-SegmentedControl-root {
-    background-color: var(--mantine-color-secondary-outline-hover);
-
-    .mantine-SegmentedControl-label {
-        color: var(--mantine-color-dimmed);
-
-        &[data-active] {
-            color: var(--mantine-color-text);
-        }
-    }
-}
-
-[data-mantine-color-scheme="light"] {
-    .mantine-SegmentedControl-root {
-        .mantine-SegmentedControl-label {
-            &:where(:not([data-disabled], [data-active], [data-read-only])) {
-                &:hover {
-                    color: var(--mantine-color-black);
-                }
-            }
-        }
-    }
-}
-
-[data-mantine-color-scheme="dark"] {
-    .mantine-SegmentedControl-root {
-        .mantine-SegmentedControl-label {
-            &:where(:not([data-disabled], [data-active], [data-read-only])) {
-                &:hover {
-                    color: var(--mantine-color-white);
-                }
-            }
-        }
-    }
-}
-
-[data-mantine-color-scheme='light']{
-    .mantine-SegmentedControl-root {
-        .mantine-SegmentedControl-label {
-            &:where(:not([data-disabled], [data-active], [data-read-only])) {
-                &:hover {
-                    color: var(--mantine-color-black);
-                }
-            }
-        }
-    }
-}
-
-[data-mantine-color-scheme='dark']{
-    .mantine-SegmentedControl-root {
-        .mantine-SegmentedControl-label {
-            &:where(:not([data-disabled], [data-active], [data-read-only])) {
-                &:hover {
-                    color: var(--mantine-color-white);
-                }
-            }
-        }
-    }
-}
-
-/* Switch */
-
-/* Slider */
-[data-mantine-color-scheme="light"],
-[data-mantine-color-scheme="dark"] {
-    .mantine-Slider-root {
-        --slider-track-bg: var(--mantine-color-secondary-outline-hover);
-    }
-}
-
-.mantine-Slider-root {
-    .mantine-Slider-trackContainer {
-        &[data-disabled] {
-            opacity: 0.5;
-        }
-    }
-
-    .mantine-Slider-label {
-        background-color: var(--mantine-color-default) !important;
-        color: var(--mantine-color-text);
-        border: 1px solid var(--mantine-color-default-border) !important;
-        top: -45px;
-    }
-}
-
-/* Pills Input */
-.mantine-PillsInput-wrapper {
-    .mantine-PillsInput-input {
-        &[data-variant="filled"] {
-            .mantine-Pill-root {
-                background-color: var(--mantine-color-body);
-            }
-        }
-    }
-}
-
-/* Tags Input */
-.mantine-TagsInput-wrapper {
-    .mantine-TagsInput-input {
-        &[data-variant="filled"] {
-            .mantine-Pill-root {
-                background-color: var(--mantine-color-body);
-            }
-        }
-    }
-}
-
-/* ActionIcon */
-.mantine-ActionIcon-root {
-    &:where(:disabled:not([data-loading]), [data-disabled]:not([data-loading])) {
-        border: var(--ai-bd);
-        opacity: 0.5;
-
-        &:active {
-            transform: none;
-        }
-    }
-}
-
-/* Button */
-.mantine-Button-root {
-    &:where(:disabled:not([data-loading]), [data-disabled]:not([data-loading])) {
-        border: var(--button-bd);
-        opacity: 0.5;
-    }
-}
-
-/* Close Button */
-.mantine-CloseButton-root {
-    &[data-variant="subtle"]:where(:not([data-disabled], :disabled)) {
-        &:hover {
-            background-color: var(--mantine-color-default-hover);
-        }
-    }
-}
-
-/* NavLink */
-.mantine-NavLink-root {
-    &:hover {
-        background-color: var(--mantine-color-default-hover);
-    }
-
-    &:where([data-active], [aria-current="page"]) {
-        background-color: var(--nl-bg);
-        color: var(--nl-color);
-
-        &:hover {
-            background-color: var(--nl-hover);
-        }
-
-        .description {
-            --description-opacity: 0.9;
-            --description-color: var(--nl-color);
-        }
-    }
-}
-
-/* Pagination */
-.mantine-Pagination-root {
-    .mantine-Pagination-control {
-        border-color: var(--mantine-color-default-border);
-        background-color: var(--mantine-color-body);
-
-        &:hover {
-            &:where(:not(:disabled, [data-disabled])) {
-                background-color: var(--mantine-color-default-hover);
-            }
-        }
-
-        &:where([data-active]) {
-            background-color: var(--pagination-active-bg);
-            border-color: var(--pagination-active-bg);
-            color: var(--pagination-active-color, var(--mantine-primary-color-contrast));
-
-            &:hover {
-                background-color: rgb(from var(--pagination-active-bg) r g b / 0.9);
-            }
-        }
-    }
-}
-
-/* Stepper */
-.mantine-Stepper-root {
-    .mantine-Stepper-stepIcon {
-        background-color: var(--mantine-color-body);
-        border-color: var(--mantine-color-default-border);
-        color: var(--mantine-color-text);
-
-        &:where([data-progress]) {
-            border-color: var(--step-color);
-        }
-
-        &:where([data-completed]) {
-            color: var(--stepper-icon-color, var(--mantine-color-white));
-            background-color: var(--step-color);
-            border-color: var(--step-color);
-        }
-    }
-}
-
-/* Tabs */
-[data-mantine-color-scheme="light"],
-[data-mantine-color-scheme="dark"] {
-    .mantine-Tabs-root {
-        --tab-border-color: var(--mantine-color-default-border);
-
-        &[data-variant="default"] {
-            --tabs-list-border-width: 2px;
-            --tab-hover-color: var(--mantine-color-default-hover);
-        }
-
-        &[data-variant="pills"] {
-            --tabs-list-gap: calc(var(--mantine-spacing-sm) / 2);
-            --tabs-text-color: var(--mantine-color-body) !important;
-            --tab-hover-color: var(--mantine-color-default-hover);
-        }
-
-        .mantine-Tabs-tab {
-            color: var(--mantine-color-dimmed);
-
-            &[data-variant="default"],
-            &[data-variant="outline"] {
-                &[data-active="true"] {
-                    color: var(--mantine-color-text);
-                }
-
-                &:hover {
-                    background-color: transparent;
-                    color: var(--mantine-color-text);
-                }
-            }
-
-            &[data-variant="pills"] {
-                &[data-active="true"] {
-                    color: var(--mantine-primary-color-contrast);
-
-                    &:hover {
-                        color: var(--mantine-primary-color-contrast);
-                    }
-                }
-
-                &:hover {
-                    color: var(--mantine-color-text);
-                }
-            }
-        }
-    }
-}
-
-
-/* Notification */
-.mantine-Notification-root {
-    background-color: var(--mantine-color-secondary-filled);
-
-    &:where([data-with-border]) {
-        border: 1px solid var(--mantine-color-default-border);
-    }
-}
-
-/* Progress */
-.mantine-Progress-root {
-    background-color: var(--mantine-color-default-hover);
-}
-
-/* Ring Progress */
-.mantine-RingProgress-root {
-    .mantine-RingProgress-curve {
-        --rp-curve-root-color: var(--mantine-color-default-hover);
-    }
-}
-
-/* SemiCircle Progress */
-.mantine-SemiCircleProgress-root {
-    --scp-empty-segment-color: var(--mantine-color-default-hover);
-}
-
-/* Skeleton */
-.mantine-Skeleton-root {
-    &:where([data-visible]) {
-        &::after {
-            background-color: var(--mantine-color-default-hover);
-        }
-    }
-}
-
-/* Drawer */
-.mantine-Drawer-root {
-    .mantine-Drawer-content {
-        border-right: 1px solid var(--mantine-color-default-border);
-        border-left: 1px solid var(--mantine-color-default-border);
-    }
-}
-
-/* Hover Card */
-.mantine-HoverCard-dropdown {
-    background-color: var(--mantine-color-body);
-    border-color: var(--mantine-color-default-border);
-    border-radius: var(--mantine-radius-default);
-}
-
-/* Menu Dropdown */
-.mantine-Menu-dropdown {
-    background-color: var(--mantine-color-body);
-    border-color: var(--mantine-color-default-border);
-
-    .mantine-Menu-item {
-        background-color: transparent;
-
-        &:where([data-hovered]) {
-            background-color: var(--menu-item-hover, var(--mantine-color-default-hover));
-        }
-    }
-
-    .mantine-Menu-divider {
-        border-color: var(--mantine-color-default-border);
-    }
-}
-
-/* Modal */
-.mantine-Modal-root {
-    .mantine-Modal-content {
-        border: 1px solid var(--mantine-color-default-border);
-        border-radius: var(--mantine-radius-default);
-    }
-}
-
-/* Popover Start */
-.mantine-Popover-dropdown {
-    --popover-border-color: var(--mantine-color-default-border);
-    background-color: var(--mantine-color-body);
-}
-
-.mantine-Popover-arrow {
-    --popover-border-color: var(--mantine-color-default-border);
-}
-/* Popover End */
-
-/* Tooltip */
-.mantine-Tooltip-tooltip {
-    font-size: var(--mantine-font-size-xs);
-    padding-top: 0;
-    padding-bottom: 0;
-}
-
-/* Accordion */
-.mantine-Accordion-root {
-    .mantine-Accordion-control {
-        color: var(--mantine-color-text);
-    }
-
-    .mantine-Accordion-item {
-        --item-border-color: var(--mantine-color-default-border);
-        --item-filled-color: var(--mantine-color-default-hover);
-    }
-
-    &[data-variant="default"] {
-        .mantine-Accordion-control {
-            &:where(:not(:disabled, [data-disabled])) {
-                &:hover {
-                    background-color: transparent;
-                }
-            }
-        }
-
-        .mantine-Accordion-label {
-            &:where(:not(:disabled, [data-disabled])) {
-                &:hover {
-                    text-decoration: underline;
-                }
-            }
-        }
-    }
-
-    &[data-variant="contained"],
-    &[data-variant="filled"] {
-        .mantine-Accordion-control {
-            &:where(:not(:disabled, [data-disabled])) {
-                &:hover {
-                    background-color: var(--mantine-color-default-hover);
-                }
-            }
-        }
-    }
-}
-
-/* Avatar */
-.mantine-Avatar-root {
-    --avatar-bg: var(--mantine-primary-color-light);
-    --avatar-bd: 1px solid transparent;
-    --avatar-color: var(--mantine-primary-color-light-color);
-}
-
-/* Badge */
-.mantine-Badge-root {
-    --badge-color: var(--mantine-primary-color-contrast);
-
-    &[data-variant="dot"] {
-        background-color: var(--mantine-color-secondary-light);
-        border-color: var(--mantine-color-secondary-light);
-        color: var(--mantine-color-text);
-    }
-}
-
-/* Card */
-.mantine-Card-root {
-    background-color: var(--mantine-color-default);
-
-    .mantine-Card-section {
-        border-color: var(--mantine-color-default-border);
-    }
-}
-
-/* Timeline */
-.mantine-Timeline-root {
-    --item-border-color: var(--mantine-color-default-border);
-
-    .mantine-Timeline-itemBullet {
-        border-color: var(--mantine-color-default-border);
-
-        &:where([data-with-child]) {
-            background-color: var(--mantine-color-secondary-light);
-        }
-
-        &:where([data-active]) {
-            border-color: var(--tli-color, var(--tl-color));
-            background-color: var(--mantine-color-white);
-            color: var(--tl-icon-color, var(--mantine-color-white));
-
-            &:where([data-with-child]) {
-                background-color: var(--tli-color, var(--tl-color));
-                color: var(--tl-icon-color, var(--mantine-color-white));
-            }
-        }
-    }
-}
-
-/* Code */
-.mantine-Code-root {
-    background-color: var(--code-bg, var(--mantine-color-secondary-filled));
-    color: var(--mantine-color-text);
-}
-
-/* Table */
-.mantine-Table-table {
-    --table-hover-color: var(--mantine-color-default-hover);
-    --table-striped-color: var(--mantine-color-default-hover);
-    --table-border-color: var(--mantine-color-default-border);
-
-    &:where([data-with-table-border]) {
-        border: rem(1px) solid var(--table-border-color);
-    }
-}
-
-/* Title */
-.mantine-Title-root,
-.mantine-Modal-title,
-.mantine-Drawer-title {
-    letter-spacing: -0.025em;
-}
-
-/* Divider */
-.mantine-Divider-root {
-    --divider-color: var(--mantine-color-default-border);
-}
-
-/* Paper */
-.mantine-Paper-root {
-    &:where([data-with-border]) {
-        border: rem(1px) solid var(--mantine-color-default-border);
-    }
-}
-
-/* Date Picker */
-.mantine-DatePicker-levelsGroup {
-    .mantine-DatePicker-calendarHeader {
-        --dch-control-size-xs: calc(1.25rem * var(--mantine-scale));
-        --dch-control-size-sm: calc(1.75rem * var(--mantine-scale));
-        --dch-control-size-md: calc(2.25rem * var(--mantine-scale));
-        --dch-control-size-lg: calc(2.5rem * var(--mantine-scale));
-        --dch-control-size-xl: calc(2.75rem * var(--mantine-scale));
-
-        max-width: none;
-        gap: var(--mantine-spacing-xs);
-
-        .mantine-DatePicker-calendarHeaderControl {
-            border: 1px solid var(--mantine-color-default-border);
-            border-radius: var(--mantine-radius-default);
-
-            &:hover {
-                background-color: var(--mantine-color-default-hover) !important;
-            }
-        }
-
-        .mantine-DatePicker-calendarHeaderLevel {
-            &:hover {
-                background-color: var(--mantine-color-default-hover) !important;
-            }
-
-            font-size: var(--mantine-font-size-sm);
-        }
-    }
-
-    .mantine-DatePicker-month {
-        border-collapse: separate;
-        border-spacing: 0 5px;
-
-        .mantine-DatePicker-weekdaysRow {
-            .mantine-DatePicker-weekday {
-                font-size: var(--mantine-font-size-xs);
-            }
-        }
-
-        .mantine-DatePicker-monthRow {
-            margin-top: var(--mantine-spacing-xs);
-            margin-bottom: var(--mantine-spacing-xs);
-
-            .mantine-DatePicker-day {
-                --day-size-xs: calc(1.5rem * var(--mantine-scale));
-                --day-size-sm: calc(2rem * var(--mantine-scale));
-                --day-size-md: calc(2.5rem * var(--mantine-scale));
-                --day-size-lg: calc(3rem * var(--mantine-scale));
-                --day-size-xl: calc(3.5rem * var(--mantine-scale));
-
-                font-size: calc(var(--day-size) / 2.28);
-
-                &:hover:where(:not([data-static], [data-disabled], [data-selected], [data-in-range])) {
-                    background-color: var(--mantine-color-default-hover) !important;
-                    border-radius: var(--mantine-radius-default);
-
-                    &[data-in-range] {
-                        border-radius: 0;
-                    }
-                }
-
-                &:where([data-selected]):hover:where(:not([data-disabled], [data-static])) {
-                    background-color: var(--mantine-primary-color-filled-hover);
-                    border-radius: var(--mantine-radius-default);
-                }
-
-                &[data-weekend] {
-                    color: var(--mantine-color-text);
-                }
-
-                &[data-last-in-range],
-                &[data-first-in-range] {
-                    border-radius: var(--mantine-radius-default);
-                }
-            }
-        }
-    }
-
-    .mantine-DatePicker-monthsList {
-        .mantine-DatePicker-monthsListControl {
-            --dpc-size-xs: calc(1.5rem * var(--mantine-scale));
-            --dpc-size-sm: calc(1.96rem * var(--mantine-scale));
-            --dpc-size-md: calc(2.5rem * var(--mantine-scale));
-            --dpc-size-lg: calc(3rem * var(--mantine-scale));
-            --dpc-size-xl: calc(3.5rem * var(--mantine-scale));
-
-            &:hover:where(:not([data-disabled], :disabled)) {
-                background-color: var(--mantine-color-default-hover) !important;
-            }
-        }
-    }
-
-    .mantine-DatePicker-yearsList {
-        .mantine-DatePicker-yearsListControl {
-            --dpc-size-xs: calc(1.5rem * var(--mantine-scale));
-            --dpc-size-sm: calc(1.96rem * var(--mantine-scale));
-            --dpc-size-md: calc(2.5rem * var(--mantine-scale));
-            --dpc-size-lg: calc(3rem * var(--mantine-scale));
-            --dpc-size-xl: calc(3.5rem * var(--mantine-scale));
-
-            &:hover:where(:not([data-disabled], :disabled)) {
-                background-color: var(--mantine-color-default-hover) !important;
-            }
-        }
-    }
-}
-
-/* Spotlight */
-.mantine-Spotlight-root {
-    .mantine-Spotlight-content {
-        border: 1px solid var(--mantine-color-default-border);
-    }
-
-    .mantine-Spotlight-actionsList {
-        border-color: var(--mantine-color-default-border);
-    }
-
-    .mantine-Spotlight-action {
-        &:where(:not([data-selected])) {
-            &:hover {
-                background-color: var(--mantine-color-default-hover);
-            }
-        }
-    }
-
-    .mantine-Spotlight-footer {
-        border-color: var(--mantine-color-default-border);
-    }
-}
-
-/* Code Highlight */
-.mantine-CodeHighlightTabs-root {
-    .mantine-CodeHighlightTabs-file {
-        color: var(--mantine-color-text);
-        border-color: var(--mantine-color-default-border);
-        padding: 7px 12px;
-        font-size: 12px;
-
-        &:where([data-active]) {
-            background-color: var(--mantine-color-default-hover);
-            color: var(--mantine-color-text);
-        }
-    }
-
-    .mantine-CodeHighlightTabs-control {
-        color: var(--mantine-primary-color-contrast);
-    }
-}
-
-/* Chart Tooltip */
-.mantine-ChartTooltip-tooltip {
-    border: 1px solid var(--mantine-color-default-border);
-}
+.travel-photo-portrait img { object-position: center; }
